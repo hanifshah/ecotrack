@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Authority Desktop Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-light: #d1fae5;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --info: #3b82f6;
+            --dark: #0f172a;
+            --dark-soft: #1e293b;
+            --gray: #64748b;
+            --gray-light: #f1f5f9;
+            --white: #ffffff;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #fafafa;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--dark) 0%, var(--dark-soft) 100%);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .logo-section {
+            padding: 0 2rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .logo-text {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.25rem;
+        }
+
+        .nav-menu {
+            padding: 0 1rem;
+        }
+
+        .nav-section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.5;
+            padding: 1.5rem 1rem 0.75rem;
+            font-weight: 700;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.9rem 1rem;
+            margin: 0.25rem 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .nav-icon {
+            font-size: 1.3rem;
+            width: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--danger);
+            color: white;
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: white;
+            padding: 1.5rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.85rem 1rem 0.85rem 3rem;
+            border: 2px solid var(--gray-light);
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 1.2rem;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .icon-button {
+            width: 44px;
+            height: 44px;
+            background: var(--gray-light);
+            border: none;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 1.2rem;
+        }
+
+        .icon-button:hover {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .icon-button .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--danger);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            border: 2px solid white;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: var(--gray-light);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover {
+            background: var(--primary-light);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 2.5rem;
+            flex: 1;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.75rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .stat-value {
+            font-family: 'Sora', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-change {
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .stat-change.positive {
+            color: var(--success);
+        }
+
+        .stat-change.negative {
+            color: var(--danger);
+        }
+
+        /* Grid Layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .card-action {
+            padding: 0.6rem 1.2rem;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .card-action:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Map Container */
+        .map-container {
+            background: #e0f2fe;
+            border-radius: 12px;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-gradient {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+        }
+
+        .map-marker {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: markerPulse 2s infinite;
+        }
+
+        @keyframes markerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .map-marker:hover {
+            transform: scale(1.3) !important;
+            z-index: 10;
+        }
+
+        .marker-pin {
+            width: 32px;
+            height: 32px;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .marker-pin::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            transform: rotate(45deg);
+        }
+
+        .marker-pending {
+            background: var(--warning);
+        }
+
+        .marker-progress {
+            background: var(--info);
+        }
+
+        .marker-resolved {
+            background: var(--success);
+        }
+
+        .marker-urgent {
+            background: var(--danger);
+            animation: markerUrgent 1s infinite;
+        }
+
+        @keyframes markerUrgent {
+            0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(239, 68, 68, 0.5); }
+            50% { transform: scale(1.15); box-shadow: 0 6px 20px rgba(239, 68, 68, 0.8); }
+        }
+
+        .marker-tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px) rotate(45deg);
+            background: white;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .map-marker:hover .marker-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-12px) rotate(0deg);
+        }
+
+        .tooltip-id {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 0.85rem;
+        }
+
+        .tooltip-type {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        .map-legend {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: white;
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .legend-title {
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .legend-color {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+        }
+
+        /* Recent Complaints */
+        .complaints-list {
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .complaint-item {
+            padding: 1.25rem;
+            border-radius: 12px;
+            border: 2px solid var(--gray-light);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .complaint-item:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            transform: translateX(4px);
+        }
+
+        .complaint-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .complaint-id {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+
+        .status-badge {
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-progress {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .status-resolved {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .status-urgent {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .complaint-type {
+            font-size: 0.95rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .complaint-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        /* Activity Feed */
+        .activity-feed {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .activity-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 17px;
+            top: 40px;
+            width: 2px;
+            height: calc(100% + 0.5rem);
+            background: var(--gray-light);
+        }
+
+        .activity-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+            font-size: 0.95rem;
+        }
+
+        .activity-description {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 0.35rem;
+        }
+
+        /* Charts */
+        .chart-container {
+            margin-top: 1.5rem;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 1rem;
+            height: 200px;
+            padding: 1rem 0;
+        }
+
+        .bar-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .bar {
+            width: 100%;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .bar:hover {
+            background: linear-gradient(180deg, var(--accent) 0%, #d97706 100%);
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -1.75rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--dark);
+        }
+
+        .bar-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .tab {
+            padding: 0.85rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--gray);
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .tab:hover {
+            color: var(--dark);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem;
+            font-weight: 700;
+            color: var(--gray);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        td {
+            padding: 1.25rem 1rem;
+            border-bottom: 1px solid var(--gray-light);
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        tr:hover {
+            background: var(--gray-light);
+        }
+
+        .team-badge {
+            padding: 0.4rem 0.85rem;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 2px solid var(--gray-light);
+            color: var(--dark);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-light);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Screen Mockup Container */
+        .screen-mockup {
+            margin-bottom: 3rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .mockup-label {
+            text-align: center;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .browser-frame {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .browser-header {
+            background: #e5e7eb;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .browser-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-green { background: #10b981; }
+
+        .browser-address {
+            flex: 1;
+            margin-left: 1rem;
+            background: white;
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+    </style>
+</head>
+<body>
+    <!-- Dashboard Screen 1: Overview with Map -->
+    <div class="screen-mockup">
+        <div class="browser-frame">
+            <div class="browser-header">
+                <div class="browser-dot dot-red"></div>
+                <div class="browser-dot dot-yellow"></div>
+                <div class="browser-dot dot-green"></div>
+                <div class="browser-address">🔒 dashboard.ecotrack.com/overview</div>
+            </div>
+            
+            <div class="dashboard-container">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="logo-section">
+                        <div class="logo">
+                            <div class="logo-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path d="M19 4h-3.5l-1-1h-5l-1 1H5v2h14M6 7v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="logo-text">EcoTrack</div>
+                                <div class="logo-subtitle">Authority Panel</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <nav class="nav-menu">
+                        <div class="nav-section-title">Main</div>
+                        <div class="nav-item active">
+                            <span class="nav-icon">📊</span>
+                            <span>Dashboard</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="nav-icon">🗺️</span>
+                            <span>Live Map</span>
+                            <span class="nav-badge">24</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="nav-icon">📋</span>
+                            <span>All Complaints</span>
+                            <span class="nav-badge">156</span>
+                        </div>
+
+                        <div class="nav-section-title">Management</div>
+                        <div class="nav-item">
+                            <span class="nav-icon">👥</span>
+                            <span>Field Teams</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="nav-icon">📈</span>
+                            <span>Analytics</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="nav-icon">📄</span>
+                            <span>Reports</span>
+                        </div>
+
+                        <div class="nav-section-title">Settings</div>
+                        <div class="nav-item">
+                            <span class="nav-icon">⚙️</span>
+                            <span>Settings</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="nav-icon">👤</span>
+                            <span>My Account</span>
+                        </div>
+                    </nav>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="main-content">
+                    <!-- Top Bar -->
+                    <div class="top-bar">
+                        <div class="search-bar">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" class="search-input" placeholder="Search complaints, locations, teams...">
+                        </div>
+                        <div class="top-actions">
+                            <button class="icon-button">
+                                🔔
+                                <span class="badge">12</span>
+                            </button>
+                            <button class="icon-button">⚙️</button>
+                            <div class="user-profile">
+                                <div class="user-avatar">AM</div>
+                                <div class="user-info">
+                                    <div class="user-name">Admin User</div>
+                                    <div class="user-role">System Admin</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="content-area">
+                        <div class="page-header">
+                            <h1 class="page-title">Dashboard Overview</h1>
+                            <p class="page-subtitle">Real-time waste management monitoring and control</p>
+                        </div>
+
+                        <!-- Stats Cards -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <span class="stat-label">Total Complaints</span>
+                                    <div class="stat-icon" style="background: #dbeafe; color: #2563eb;">📋</div>
+                                </div>
+                                <div class="stat-value">1,847</div>
+                                <div class="stat-change positive">
+                                    <span>↑ 12%</span>
+                                    <span style="color: var(--gray);">vs last month</span>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <span class="stat-label">Active Complaints</span>
+                                    <div class="stat-icon" style="background: #fef3c7; color: #d97706;">⏳</div>
+                                </div>
+                                <div class="stat-value">24</div>
+                                <div class="stat-change negative">
+                                    <span>↓ 8%</span>
+                                    <span style="color: var(--gray);">from yesterday</span>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <span class="stat-label">Resolved Today</span>
+                                    <div class="stat-icon" style="background: var(--primary-light); color: var(--primary-dark);">✅</div>
+                                </div>
+                                <div class="stat-value">18</div>
+                                <div class="stat-change positive">
+                                    <span>↑ 24%</span>
+                                    <span style="color: var(--gray);">efficiency boost</span>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <span class="stat-label">Avg Resolution</span>
+                                    <div class="stat-icon" style="background: #fce7f3; color: #db2777;">⏱️</div>
+                                </div>
+                                <div class="stat-value">18hrs</div>
+                                <div class="stat-change positive">
+                                    <span>↓ 3hrs</span>
+                                    <span style="color: var(--gray);">faster response</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dashboard Grid -->
+                        <div class="dashboard-grid">
+                            <!-- Map -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Live Complaints Map</h2>
+                                    <button class="card-action">🔄 Refresh</button>
+                                </div>
+                                <div class="map-container">
+                                    <div class="map-gradient"></div>
+                                    
+                                    <!-- Resolved Complaints (Green) -->
+                                    <div class="map-marker marker-resolved" style="top: 15%; left: 20%;">
+                                        <div class="marker-pin"></div>
+                                        <div class="marker-tooltip">
+                                            <div class="tooltip-id">#WM-2847</div>
+                                            <div class="tooltip-type">Resolved ✓</div>
+                                        </div>
+                                    </div>
+                                    <div class="map-marker marker-resolved" style="top: 45%; left: 65%;">
+                                        <div class="marker-pin"></div>
+                                        <div class="marker-tooltip">
+                                            <div class="tooltip-id">#WM-2843</div>
+                                            <div class="tooltip-type">Resolved ✓</div>
+                                        </div>
+                                    </div>
+                                    <div class="map-marker marker-resolved" style="top: 70%; left: 25%;">
+                                        <div class="marker-pin"></div>
+                                        <div class="marker-tooltip">
+                                            <div class="tooltip-id">#WM-2840</div>
+                                            <div class="tooltip-type">Resolved ✓</div>
+                                        </div>
+                                    </div>
+                                    <div class="map-marker marker-resolved" style="top: 35%; left: 80%;">
+                                        <div class="marker-pin"></div>
+                                        <div class="marker-tooltip">
+                                            <div class="tooltip-id">#WM-2835</div>
+                                            <div class="tooltip-type">Resolved ✓</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- In Progress (Blue) -->
+                                    <div class="map-marker marker-progress" style="top: 25%; left: 45%;">
+                                        <div class="marker-pin"></div>
+                                        <div class="marker-tooltip">
+                                            <div class="tooltip-id">#WM-2850</div>
+                                            <div class="tooltip-type">In Progress</div>
+                                        </div>
+                                    </div>
+                                    <div class="map-marker marker-progress" style="top: 60%; left: 55%;">
+                                        <div class="marker-pin"></div>
+                                        <div class="marker-tooltip">
+                                            <div class="tooltip-id">#WM-2849</div>
+                                            <div class="tooltip-type">In Progress</div>
+                                        </div>
+                                    </div>
+                                    <div class="map-marker marker-progress" style="top: 80%; left: 70%;">
+                                        <div class="marker-pin"></div>
+                                        <div class="marker-tooltip">
+                                            <div class="tooltip-id">#WM-2846</div>
+                                            <div class="tooltip-type">In Progress</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Pending (Yellow) -->
+                                    <div class="map-marker marker-pending" style="top: 50%; left: 30%;">
+                                        <div class="marker-pin"></div>
+                                        <div class="marker-tooltip">
+                                            <div class="tooltip-id">#WM-2851</div>
+                                            <div class="tooltip-type">Pending</div>
+                                        </div>
+                                    </div>
+                                    <div class="map-marker marker-pending" style="top: 20%; left: 70%;">
+                                        <div class="marker-pin"></div>
+                                        <div class="marker-tooltip">
+                                            <div class="tooltip-id">#WM-2852</div>
+                                            <div class="tooltip-type">Pending</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Urgent (Red - Pulsing) -->
+                                    <div class="map-marker marker-urgent" style="top: 40%; left: 15%;">
+                                        <div class="marker-pin"></div>
+                                        <div class="marker-tooltip">
+                                            <div class="tooltip-id">#WM-2853</div>
+                                            <div class="tooltip-type">URGENT!</div>
+                                        </div>
+                                    </div>
+                                    <div class="map-marker marker-urgent" style="top: 65%; left: 85%;">
+                                        <div class="marker-pin"></div>
+                                        <div class="marker-tooltip">
+                                            <div class="tooltip-id">#WM-2854</div>
+                                            <div class="tooltip-type">URGENT!</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Map Legend -->
+                                    <div class="map-legend">
+                                        <div class="legend-title">Status Legend</div>
+                                        <div class="legend-item">
+                                            <div class="legend-color" style="background: #ef4444;"></div>
+                                            <span>Urgent (2)</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <div class="legend-color" style="background: #f59e0b;"></div>
+                                            <span>Pending (8)</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <div class="legend-color" style="background: #3b82f6;"></div>
+                                            <span>In Progress (14)</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <div class="legend-color" style="background: #10b981;"></div>
+                                            <span>Resolved (156)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Activity -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Recent Activity</h2>
+                                    <button class="card-action">View All</button>
+                                </div>
+                                <div class="activity-feed">
+                                    <div class="activity-item">
+                                        <div class="activity-icon" style="background: #fee2e2; color: #dc2626;">🚨</div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">Urgent Complaint Filed</div>
+                                            <div class="activity-description">Illegal toxic waste at Industrial Zone Area 5</div>
+                                            <div class="activity-time">2 minutes ago</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="activity-item">
+                                        <div class="activity-icon" style="background: var(--primary-light); color: var(--primary-dark);">✅</div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">Complaint Resolved</div>
+                                            <div class="activity-description">#WM-2847 marked complete by Team Alpha</div>
+                                            <div class="activity-time">15 minutes ago</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="activity-item">
+                                        <div class="activity-icon" style="background: #dbeafe; color: #2563eb;">👥</div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">Team Assigned</div>
+                                            <div class="activity-description">Team Beta assigned to complaint #WM-2850</div>
+                                            <div class="activity-time">1 hour ago</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="activity-item">
+                                        <div class="activity-icon" style="background: #fef3c7; color: #d97706;">📝</div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">New Complaint</div>
+                                            <div class="activity-description">Overflowing bin reported at Main Street</div>
+                                            <div class="activity-time">2 hours ago</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="activity-item">
+                                        <div class="activity-icon" style="background: #e0e7ff; color: #6366f1;">📊</div>
+                                        <div class="activity-content">
+                                            <div class="activity-title">Daily Report Generated</div>
+                                            <div class="activity-description">Performance report for Feb 13, 2026</div>
+                                            <div class="activity-time">3 hours ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Complaints & Chart -->
+                        <div class="dashboard-grid">
+                            <!-- Recent Complaints -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Urgent & Recent Complaints</h2>
+                                    <button class="card-action">View All</button>
+                                </div>
+                                <div class="complaints-list">
+                                    <div class="complaint-item">
+                                        <div class="complaint-header">
+                                            <span class="complaint-id">#WM-2853</span>
+                                            <span class="status-badge status-urgent">URGENT</span>
+                                        </div>
+                                        <div class="complaint-type">Illegal Toxic Waste</div>
+                                        <div class="complaint-meta">
+                                            <span class="meta-item">📍 Industrial Zone, Area 5</span>
+                                            <span class="meta-item">⏰ 2 mins ago</span>
+                                            <span class="meta-item" style="color: #dc2626; font-weight: 700;">⚠️ Unassigned</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="complaint-item">
+                                        <div class="complaint-header">
+                                            <span class="complaint-id">#WM-2852</span>
+                                            <span class="status-badge status-pending">Pending</span>
+                                        </div>
+                                        <div class="complaint-type">Overflowing Bins</div>
+                                        <div class="complaint-meta">
+                                            <span class="meta-item">📍 Main Street, Block C</span>
+                                            <span class="meta-item">⏰ 1 hour ago</span>
+                                            <span class="meta-item">👥 Awaiting Assignment</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="complaint-item">
+                                        <div class="complaint-header">
+                                            <span class="complaint-id">#WM-2851</span>
+                                            <span class="status-badge status-progress">In Progress</span>
+                                        </div>
+                                        <div class="complaint-type">Missed Collection</div>
+                                        <div class="complaint-meta">
+                                            <span class="meta-item">📍 Oak Avenue, Zone 7</span>
+                                            <span class="meta-item">⏰ 2 hours ago</span>
+                                            <span class="meta-item">👥 Team Beta</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="complaint-item">
+                                        <div class="complaint-header">
+                                            <span class="complaint-id">#WM-2850</span>
+                                            <span class="status-badge status-progress">In Progress</span>
+                                        </div>
+                                        <div class="complaint-type">Illegal Dumping</div>
+                                        <div class="complaint-meta">
+                                            <span class="meta-item">📍 Park Street, Sector 2</span>
+                                            <span class="meta-item">⏰ 3 hours ago</span>
+                                            <span class="meta-item">👥 Team Alpha</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Weekly Stats Chart -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Weekly Statistics</h2>
+                                    <button class="card-action">Download Report</button>
+                                </div>
+                                <div class="chart-container">
+                                    <div class="bar-chart">
+                                        <div class="bar-item">
+                                            <div class="bar" style="height: 60%;">
+                                                <div class="bar-value">42</div>
+                                            </div>
+                                            <div class="bar-label">Mon</div>
+                                        </div>
+                                        <div class="bar-item">
+                                            <div class="bar" style="height: 85%;">
+                                                <div class="bar-value">58</div>
+                                            </div>
+                                            <div class="bar-label">Tue</div>
+                                        </div>
+                                        <div class="bar-item">
+                                            <div class="bar" style="height: 45%;">
+                                                <div class="bar-value">32</div>
+                                            </div>
+                                            <div class="bar-label">Wed</div>
+                                        </div>
+                                        <div class="bar-item">
+                                            <div class="bar" style="height: 92%;">
+                                                <div class="bar-value">64</div>
+                                            </div>
+                                            <div class="bar-label">Thu</div>
+                                        </div>
+                                        <div class="bar-item">
+                                            <div class="bar" style="height: 70%;">
+                                                <div class="bar-value">48</div>
+                                            </div>
+                                            <div class="bar-label">Fri</div>
+                                        </div>
+                                        <div class="bar-item">
+                                            <div class="bar" style="height: 55%;">
+                                                <div class="bar-value">38</div>
+                                            </div>
+                                            <div class="bar-label">Sat</div>
+                                        </div>
+                                        <div class="bar-item">
+                                            <div class="bar" style="height: 35%;">
+                                                <div class="bar-value">24</div>
+                                            </div>
+                                            <div class="bar-label">Sun</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid var(--gray-light);">
+                                    <div class="stats-grid" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                        <div>
+                                            <div style="font-size: 0.75rem; color: var(--gray); margin-bottom: 0.5rem; text-transform: uppercase; font-weight: 700;">Total This Week</div>
+                                            <div style="font-size: 2rem; font-weight: 800; color: var(--primary); font-family: 'Sora', sans-serif;">306</div>
+                                        </div>
+                                        <div>
+                                            <div style="font-size: 0.75rem; color: var(--gray); margin-bottom: 0.5rem; text-transform: uppercase; font-weight: 700;">Avg Per Day</div>
+                                            <div style="font-size: 2rem; font-weight: 800; color: var(--accent); font-family: 'Sora', sans-serif;">44</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+        <div class="mockup-label">Dashboard Overview with Live Map</div>
+    </div>
+
+    <!-- Dashboard Screen 2: Complaints Management -->
+    <div class="screen-mockup">
+        <div class="browser-frame">
+            <div class="browser-header">
+                <div class="browser-dot dot-red"></div>
+                <div class="browser-dot dot-yellow"></div>
+                <div class="browser-dot dot-green"></div>
+                <div class="browser-address">🔒 dashboard.ecotrack.com/complaints</div>
+            </div>
+            
+            <div class="dashboard-container">
+                <!-- Sidebar (Same as above) -->
+                <aside class="sidebar">
+                    <div class="logo-section">
+                        <div class="logo">
+                            <div class="logo-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path d="M19 4h-3.5l-1-1h-5l-1 1H5v2h14M6 7v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="logo-text">EcoTrack</div>
+                                <div class="logo-subtitle">Authority Panel</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <nav class="nav-menu">
+                        <div class="nav-section-title">Main</div>
+                        <div class="nav-item">
+                            <span class="nav-icon">📊</span>
+                            <span>Dashboard</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="nav-icon">🗺️</span>
+                            <span>Live Map</span>
+                            <span class="nav-badge">24</span>
+                        </div>
+                        <div class="nav-item active">
+                            <span class="nav-icon">📋</span>
+                            <span>All Complaints</span>
+                            <span class="nav-badge">156</span>
+                        </div>
+
+                        <div class="nav-section-title">Management</div>
+                        <div class="nav-item">
+                            <span class="nav-icon">👥</span>
+                            <span>Field Teams</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="nav-icon">📈</span>
+                            <span>Analytics</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="nav-icon">📄</span>
+                            <span>Reports</span>
+                        </div>
+
+                        <div class="nav-section-title">Settings</div>
+                        <div class="nav-item">
+                            <span class="nav-icon">⚙️</span>
+                            <span>Settings</span>
+                        </div>
+                        <div class="nav-item">
+                            <span class="nav-icon">👤</span>
+                            <span>My Account</span>
+                        </div>
+                    </nav>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="main-content">
+                    <!-- Top Bar -->
+                    <div class="top-bar">
+                        <div class="search-bar">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" class="search-input" placeholder="Search by ID, location, or type...">
+                        </div>
+                        <div class="top-actions">
+                            <button class="icon-button">
+                                🔔
+                                <span class="badge">12</span>
+                            </button>
+                            <button class="icon-button">⚙️</button>
+                            <div class="user-profile">
+                                <div class="user-avatar">AM</div>
+                                <div class="user-info">
+                                    <div class="user-name">Admin User</div>
+                                    <div class="user-role">System Admin</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="content-area">
+                        <div class="page-header">
+                            <h1 class="page-title">All Complaints</h1>
+                            <p class="page-subtitle">Manage and assign waste management complaints</p>
+                        </div>
+
+                        <!-- Tabs -->
+                        <div class="card">
+                            <div class="tabs">
+                                <button class="tab active">All (156)</button>
+                                <button class="tab">Urgent (2)</button>
+                                <button class="tab">Pending (8)</button>
+                                <button class="tab">In Progress (14)</button>
+                                <button class="tab">Resolved (132)</button>
+                            </div>
+
+                            <!-- Table -->
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Type</th>
+                                            <th>Location</th>
+                                            <th>Reported</th>
+                                            <th>Status</th>
+                                            <th>Assigned To</th>
+                                            <th>Priority</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td style="font-weight: 700;">#WM-2853</td>
+                                            <td>Illegal Toxic Waste</td>
+                                            <td>Industrial Zone, Area 5</td>
+                                            <td>2 mins ago</td>
+                                            <td><span class="status-badge status-urgent">URGENT</span></td>
+                                            <td style="color: var(--danger); font-weight: 700;">Unassigned</td>
+                                            <td><span style="color: var(--danger); font-weight: 700;">🔴 High</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-sm btn-primary">Assign Team</button>
+                                                    <button class="btn-sm btn-outline">View</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-weight: 700;">#WM-2852</td>
+                                            <td>Overflowing Bins</td>
+                                            <td>Main Street, Block C</td>
+                                            <td>1 hour ago</td>
+                                            <td><span class="status-badge status-pending">Pending</span></td>
+                                            <td style="color: var(--gray);">Awaiting Assignment</td>
+                                            <td><span style="color: var(--warning); font-weight: 700;">🟡 Medium</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-sm btn-primary">Assign Team</button>
+                                                    <button class="btn-sm btn-outline">View</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-weight: 700;">#WM-2851</td>
+                                            <td>Missed Collection</td>
+                                            <td>Oak Avenue, Zone 7</td>
+                                            <td>2 hours ago</td>
+                                            <td><span class="status-badge status-progress">In Progress</span></td>
+                                            <td><span class="team-badge">Team Beta</span></td>
+                                            <td><span style="color: var(--warning); font-weight: 700;">🟡 Medium</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-sm btn-outline">Track</button>
+                                                    <button class="btn-sm btn-outline">View</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-weight: 700;">#WM-2850</td>
+                                            <td>Illegal Dumping</td>
+                                            <td>Park Street, Sector 2</td>
+                                            <td>3 hours ago</td>
+                                            <td><span class="status-badge status-progress">In Progress</span></td>
+                                            <td><span class="team-badge">Team Alpha</span></td>
+                                            <td><span style="color: var(--info); font-weight: 700;">🔵 Low</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-sm btn-outline">Track</button>
+                                                    <button class="btn-sm btn-outline">View</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-weight: 700;">#WM-2849</td>
+                                            <td>Damaged Bin</td>
+                                            <td>Elm Street, Block B</td>
+                                            <td>5 hours ago</td>
+                                            <td><span class="status-badge status-progress">In Progress</span></td>
+                                            <td><span class="team-badge">Team Gamma</span></td>
+                                            <td><span style="color: var(--info); font-weight: 700;">🔵 Low</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-sm btn-outline">Track</button>
+                                                    <button class="btn-sm btn-outline">View</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-weight: 700;">#WM-2848</td>
+                                            <td>Overflowing Bins</td>
+                                            <td>Cedar Road, Zone 3</td>
+                                            <td>Yesterday</td>
+                                            <td><span class="status-badge status-resolved">Resolved</span></td>
+                                            <td><span class="team-badge">Team Alpha</span></td>
+                                            <td><span style="color: var(--warning); font-weight: 700;">🟡 Medium</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-sm btn-outline">View Report</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-weight: 700;">#WM-2847</td>
+                                            <td>Missed Collection</td>
+                                            <td>Maple Avenue, Sector 5</td>
+                                            <td>Yesterday</td>
+                                            <td><span class="status-badge status-resolved">Resolved</span></td>
+                                            <td><span class="team-badge">Team Beta</span></td>
+                                            <td><span style="color: var(--info); font-weight: 700;">🔵 Low</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="btn-sm btn-outline">View Report</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+        <div class="mockup-label">Complaints Management Table</div>
+    </div>
+
+</body>
+</html>
